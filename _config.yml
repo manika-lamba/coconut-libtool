@@ -1,0 +1,23 @@
+# Coconut Libtool website
+title: "Coconut Libtool"
+description: "Free, open-source text mining and visualization for everyone."
+og_description: "Text analysis and visualization in your browser: free, open source, no code."
+lang: en
+
+# Set these once you know where the site lives.
+# Custom domain:          url: "https://www.coconut-libtool.com"   baseurl: ""
+# GitHub project page:    url: "https://manika-lamba.github.io"            baseurl: "/coconut-libtool"
+# A canonical link is written only when url is set.
+url: ""
+baseurl: ""
+
+# The Streamlit app on Streamlit Community Cloud, and the page that embeds it.
+start_url: "/start-analyzing"   # the page that holds the app
+app_url: "https://coconut-libtool.streamlit.app"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
