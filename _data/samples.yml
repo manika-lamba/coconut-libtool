@@ -1,0 +1,32 @@
+# Example files on the Example files page. download: the file; site: where to get your own export.
+- name: Scopus
+  download: https://drive.google.com/file/d/1dMoKFvgavjf-7amyLogvxuygi-Fzf4SY/view?usp=sharing
+  site_label: Go to Scopus
+  site: https://www.scopus.com/
+- name: Web of Science
+  download: https://drive.google.com/file/d/1w4VN54IIDhwdpKJFiU5ZFwqBHyzjgS2L/view?usp=drive_link
+  site_label: Go to Web of Science
+  site: https://www.webofscience.com/wos/woscc/basic-search
+- name: Lens.org
+  download: https://drive.google.com/file/d/1_OkC5Yem64UWaiKX3YMGFCqiK7U8COm7/view?usp=drive_link
+  site_label: Go to Lens.org
+  site: https://www.lens.org/lens/search/scholar/list?q=
+- name: Dimensions
+  download: https://drive.google.com/file/d/1Znsgx9T2P6y8re7AkH75Hu525RkA0Pp8/
+  site_label: Go to Dimensions
+  site: https://app.dimensions.ai
+- name: OpenAlex
+  download: https://drive.google.com/file/d/1qGhMQ4quszBqQxL8GGDovCUvBRIw9t6d/view?usp=drive_link
+  site_label: Go to OpenAlex
+  site: https://openalex.org
+- name: HathiTrust
+  download: https://drive.google.com/file/d/1A_lIvloCGyxwgkaPLHoMCmCEUFRLwem1/view
+  site_label: Go to HathiTrust
+  site: https://www.hathitrust.org
+- name: PubMed Central Article Datasets
+  download: https://drive.google.com/file/d/1_SIqzPy9v_7RSEBcMoyoqUO_7zLjLxdk/view?usp=drive_link
+  site_label: Go to PMC
+  site: https://pmc.ncbi.nlm.nih.gov/tools/textmining
+- name: Survey answers
+  note: Written with an AI model, not by real respondents.
+  download: https://drive.google.com/file/d/1bChGPJAPhB8sOFTqtPgOTy7KKHYWqgMg/view?usp=drive_link

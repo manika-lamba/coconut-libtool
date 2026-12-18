@@ -1,0 +1,75 @@
+# How to cite Coconut Libtool. Shown on the home page and on /start-analyzing (_includes/cite.html).
+# Best practice: cite the software version people used (for repeatability) and the paper that describes it.
+# Each citation is written out in every style of `styles`; visitors pick one. @DOI@ becomes the item's DOI link.
+# <i>…</i> is italic. BibTeX is shown as plain text, ready to paste into a .bib file.
+advice: Cite the version of the software you used, so others can repeat your analysis, and the paper that describes the tool.
+styles:
+  - {id: apa,     label: APA}
+  - {id: mla,     label: MLA}
+  - {id: chicago, label: Chicago}
+  - {id: harvard, label: Harvard}
+  - {id: ieee,    label: IEEE}
+  - {id: bibtex,  label: BibTeX}
+
+software:
+  doi: 10.5281/zenodo.25371573
+  apa: "Lamba, M., Santosa, F. A., Le, T., Wei, Y., & Tang, H. (2026, December 18). <i>Coconut Libtool</i> (Version 2.0.1) [Computer software]. Zenodo. @DOI@"
+  mla: "Lamba, Manika, et al. <i>Coconut Libtool</i>. Version 2.0.1, Zenodo, 18 Dec. 2026, @DOI@."
+  chicago: "Lamba, Manika, Faizhal Arif Santosa, Tam Le, Yujia Wei, and Hewei Tang. 2026. <i>Coconut Libtool</i>. Version 2.0.1. Zenodo. @DOI@."
+  harvard: "Lamba, M., Santosa, F.A., Le, T., Wei, Y. and Tang, H. (2026) <i>Coconut Libtool</i> (Version 2.0.1) [Computer program]. Zenodo. Available at: @DOI@."
+  ieee: "M. Lamba, F. A. Santosa, T. Le, Y. Wei, and H. Tang, <i>Coconut Libtool</i>, version 2.0.1. Zenodo, Dec. 18, 2026. doi: @DOI_ID@."
+  bibtex: |-
+    @software{lamba_2026_coconut,
+      author    = {Lamba, Manika and Santosa, Faizhal Arif and Le, Tam and Wei, Yujia and Tang, Hewei},
+      title     = {Coconut Libtool},
+      version   = {2.0.1},
+      publisher = {Zenodo},
+      year      = {2026},
+      month     = dec,
+      doi       = {10.5281/zenodo.25371573},
+      url       = {https://doi.org/10.5281/zenodo.25371573}
+    }
+
+papers:
+  - doi: 10.1002/pra2.1072
+    apa: "Santosa, F. A., Lamba, M., George, C., & Downie, J. S. (2024). Coconut Libtool: Bridging textual analysis gaps for non‐programmers. <i>Proceedings of the Association for Information Science and Technology</i>, <i>61</i>(1), 639–644. @DOI@"
+    mla: "Santosa, Faizhal Arif, et al. “Coconut Libtool: Bridging Textual Analysis Gaps for Non-Programmers.” <i>Proceedings of the Association for Information Science and Technology</i>, vol. 61, no. 1, 2024, pp. 639–44, @DOI@."
+    chicago: "Santosa, Faizhal Arif, Manika Lamba, Crissandra George, and J. Stephen Downie. 2024. “Coconut Libtool: Bridging Textual Analysis Gaps for Non-Programmers.” <i>Proceedings of the Association for Information Science and Technology</i> 61 (1): 639–44. @DOI@."
+    harvard: "Santosa, F.A., Lamba, M., George, C. and Downie, J.S. (2024) ‘Coconut Libtool: Bridging textual analysis gaps for non-programmers’, <i>Proceedings of the Association for Information Science and Technology</i>, 61(1), pp. 639–644. Available at: @DOI@."
+    ieee: "F. A. Santosa, M. Lamba, C. George, and J. S. Downie, “Coconut Libtool: Bridging textual analysis gaps for non-programmers,” <i>Proc. Assoc. Inf. Sci. Technol.</i>, vol. 61, no. 1, pp. 639–644, 2024, doi: @DOI_ID@."
+    bibtex: |-
+      @article{santosa_2024_coconut,
+        author  = {Santosa, Faizhal Arif and Lamba, Manika and George, Crissandra and Downie, J. Stephen},
+        title   = {Coconut Libtool: Bridging Textual Analysis Gaps for Non-Programmers},
+        journal = {Proceedings of the Association for Information Science and Technology},
+        volume  = {61},
+        number  = {1},
+        pages   = {639--644},
+        year    = {2024},
+        doi     = {10.1002/pra2.1072}
+      }
+
+optional:
+  note: "Writing about the 2.0 features? Also cite the 2025 poster:"
+  doi: 10.1002/pra2.1455
+  apa: "Lamba, M., Santosa, F. A., & Le, T. (2025). Coconut Libtool 2.0: Enhanced all‐in‐one data and text mining tool. <i>Proceedings of the Association for Information Science and Technology</i>, <i>62</i>(1), 1523–1525. @DOI@"
+  mla: "Lamba, Manika, et al. “Coconut Libtool 2.0: Enhanced All-in-One Data and Text Mining Tool.” <i>Proceedings of the Association for Information Science and Technology</i>, vol. 62, no. 1, 2025, pp. 1523–25, @DOI@."
+  chicago: "Lamba, Manika, Faizhal Arif Santosa, and Tam Le. 2025. “Coconut Libtool 2.0: Enhanced All-in-One Data and Text Mining Tool.” <i>Proceedings of the Association for Information Science and Technology</i> 62 (1): 1523–25. @DOI@."
+  harvard: "Lamba, M., Santosa, F.A. and Le, T. (2025) ‘Coconut Libtool 2.0: Enhanced all-in-one data and text mining tool’, <i>Proceedings of the Association for Information Science and Technology</i>, 62(1), pp. 1523–1525. Available at: @DOI@."
+  ieee: "M. Lamba, F. A. Santosa, and T. Le, “Coconut Libtool 2.0: Enhanced all-in-one data and text mining tool,” <i>Proc. Assoc. Inf. Sci. Technol.</i>, vol. 62, no. 1, pp. 1523–1525, 2025, doi: @DOI_ID@."
+  bibtex: |-
+    @article{lamba_2025_coconut,
+      author  = {Lamba, Manika and Santosa, Faizhal Arif and Le, Tam},
+      title   = {Coconut Libtool 2.0: Enhanced All-in-One Data and Text Mining Tool},
+      journal = {Proceedings of the Association for Information Science and Technology},
+      volume  = {62},
+      number  = {1},
+      pages   = {1523--1525},
+      year    = {2025},
+      doi     = {10.1002/pra2.1455}
+    }
+
+links:
+  - {label: Zenodo record, url: "https://doi.org/10.5281/zenodo.25371573"}
+  - {label: Website, url: "https://www.coconut-libtool.com/"}
+  - {label: Source code on GitHub, url: "https://github.com/manika-lamba/library-tools"}

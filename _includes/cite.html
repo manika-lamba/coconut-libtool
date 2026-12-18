@@ -1,0 +1,39 @@
+{%- comment -%} include.compact: the home page's short form (the software only, then links), sized to fit its one-screen section. A visitor picks the citation style (cite.js). {%- endcomment -%}
+{%- assign c = site.data.cite -%}
+{%- capture picker %}
+  <div class="cite-styles" role="group" aria-label="Citation style">
+    {%- for s in c.styles %}<button type="button" data-cite-style="{{ s.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ s.label }}</button>{% endfor -%}
+  </div>
+{%- endcapture -%}
+{%- if include.compact %}
+<div class="cite-block cite-block--compact" data-cite data-no-guard>
+  {{ picker }}
+  {% include cite-item.html item=c.software %}
+  <p class="cite-block__opt">Please also cite the paper that describes the tool.</p>
+  <div class="cite-block__links">
+    <a class="link" href="{{ '/start-analyzing#cite-h' | relative_url }}">How to cite</a>
+    <a class="link" href="https://doi.org/{{ c.papers[0].doi }}" target="_blank" rel="noopener">Read the paper</a>
+  </div>
+</div>
+{%- else %}
+<div class="cite-block" data-cite data-no-guard>
+  <p class="cite-block__advice">{{ c.advice }}</p>
+  {{ picker }}
+  <p class="cite-block__label">1 · The software</p>
+  {% include cite-item.html item=c.software %}
+  <p class="cite-block__label">2 · The paper</p>
+  {%- for p in c.papers %}
+  {% include cite-item.html item=p %}
+  {%- endfor %}
+  {%- if c.optional %}
+  <p class="cite-block__label">{{ c.optional.note }}</p>
+  {% include cite-item.html item=c.optional %}
+  {%- endif %}
+  <div class="cite-block__links">
+    {%- for l in c.links %}
+    <a class="link" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+    {%- endfor %}
+  </div>
+</div>
+{%- endif %}
+<script src="{{ '/assets/cite.js' | relative_url }}" defer></script>

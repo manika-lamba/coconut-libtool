@@ -1,0 +1,245 @@
+# The analyses, in the order the app window and the menu list them.
+# Add an analysis by adding an entry here: its page (/analyses/<slug>), the Analyses menu,
+# the overview page and every count on the site update on the next build (_plugins/analysis_pages.rb).
+#
+# name       the analysis's name
+# slug       its address, /analyses/<slug> (made from the name when left out)
+# group      the menu column it sits in: an id from menu.yml
+# icon       a file in assets/coconut/
+# shows      the app list's middle column        reads: the chip on the right
+# open: true marks the row shown as open in the home page's app window
+# blurb      the line under it in the Analyses menu
+#
+# Its page reads:
+#   lead       the sentence under the page heading
+#   what       what the analysis does, one paragraph per line
+#   needs      which column of your file it reads
+#   questions  research questions it helps answer
+#   steps      how to run it in the app
+#   result     how to read what it gives back
+#   reading    further reading: {label, url}
+# The app options described here were checked against the app's code (tool_pages/) for version 2.0.1.
+- name: Topic Modeling
+  slug: topic-modeling
+  group: text-tools
+  icon: topicmodeling.png
+  shows: Themes in abstracts
+  reads: Abstract
+  open: true
+  blurb: Groups abstracts by theme
+  lead: Find the themes a body of research writes about, without reading every abstract.
+  what:
+    - Topic Modeling reads your abstracts and groups words that tend to appear together into topics. Each topic is a list of words, such as "library, digital, collection, access", that you name yourself once you see it.
+    - It suits a set of a few hundred to a few thousand records, where reading everything by hand would take weeks.
+  needs: The Abstract column. Titles or any other text column work too, but abstracts give the clearest topics.
+  questions:
+    - What are the main themes in this journal, field or conference?
+    - Which themes take up most of the literature, and which are small?
+    - How do two themes relate: do they overlap or stand apart?
+  steps:
+    - Upload your export and pick the Abstract column.
+    - Choose a method. LDA (pyLDA in the app) works well for most sets, Biterm for short texts such as titles, and BERTopic for meaning-based topics.
+    - Set how many topics you want. Start with 5 to 10 and adjust until the topics read clearly.
+    - Read the topic map and the top words, then download the results.
+  result: Each circle on the topic map is a topic. A bigger circle holds more of your texts, and circles close together share words. Pick a circle to see its most important words on the right.
+  reading:
+    - {label: "Lamba & Madhusudhan (2021). Topic Modeling. Text Mining for Information Professionals.", url: "https://doi.org/10.1007/978-3-030-85085-2_4"}
+    - {label: "Sievert & Shirley (2014). LDAvis: a method for visualizing and interpreting topics.", url: "https://doi.org/10.3115/v1/w14-3110"}
+    - {label: "Yan et al. (2013). A biterm topic model for short texts.", url: "https://doi.org/10.1145/2488388.2488514"}
+    - {label: "Grootendorst (2022). BERTopic: neural topic modeling with a class-based TF-IDF procedure.", url: "https://doi.org/10.48550/arXiv.2203.05794"}
+
+- name: Keywords Stem
+  slug: keywords-stem
+  group: keyword-tools
+  icon: lemma.png
+  shows: Root form of each keyword
+  reads: Keywords
+  blurb: Finds the root of each word
+  lead: Merge keywords that mean the same thing, so "library", "libraries" and "librarian's" count as one.
+  what:
+    - Authors write the same idea in many forms. Keywords Stem cuts each keyword down to its root, so plural and singular forms, or different endings, are counted together.
+    - The result is a cleaner keyword column. Use it in the other Coconut analyses, or in VOSviewer and Bibliometrix, to get maps that are not split by spelling.
+  needs: A keywords column, such as Author Keywords or Index Keywords.
+  questions:
+    - Which keywords really are the most frequent, once spelling variants are merged?
+    - Is my keyword map split into near-duplicate nodes?
+  steps:
+    - Upload your export and pick the keywords column.
+    - Choose lemmatization, which keeps real words, or stemming, which cuts harder and may leave word stubs.
+    - Look over the before-and-after list.
+    - Download the new file and use it in your next analysis.
+  result: You get your file back with the keywords in root form, and a list of how often each keyword appears. Run the same file through Bidirected Network or Burst Detection next.
+  reading:
+    - {label: "Khyani et al. (2020). An interpretation of lemmatization and stemming in natural language processing.", url: "https://jusst.org/an-interpretation-of-lemmatization-and-stemming-in-natural-language-processing/"}
+    - {label: "Lamba & Madhusudhan (2021). Text Pre-Processing. Text Mining for Information Professionals.", url: "https://doi.org/10.1007/978-3-030-85085-2_3"}
+
+- name: Bidirected Network
+  slug: bidirected-network
+  group: keyword-tools
+  icon: bidirected.png
+  shows: Two-way keyword links
+  reads: Keywords
+  blurb: Maps two-way keyword links
+  lead: See which keywords lead to which, not only which appear together.
+  what:
+    - A usual keyword map shows that two keywords appear together. Bidirected Network also shows direction. An arrow from "metadata" to "cataloging" means papers with "metadata" often also have "cataloging", even if the reverse is less true.
+    - It finds these links with association rules, the same method shops use to learn which products are bought together.
+  needs: A keywords column, such as Author Keywords or Index Keywords. Run Keywords Stem first for cleaner results.
+  questions:
+    - Which keywords are the core ideas that others depend on?
+    - Which topics lead into which?
+    - Which links are strong, and which only appear in a few papers?
+  steps:
+    - Upload your export and pick the keywords column.
+    - Set the minimum support and confidence. Higher values keep only the strongest links.
+    - Read the network, and the table of rules under it.
+    - Download the rules or the graph.
+  result: Each node is a keyword and each arrow a rule. Support says how often the pair appears, confidence how often the second keyword follows the first, and lift how much stronger the link is than chance. A lift above 1 means a real link.
+  reading:
+    - {label: "Santosa (2023). Adding perspective to the bibliometric mapping using bidirected graph. Open Information Science.", url: "https://doi.org/10.1515/opis-2022-0152"}
+    - {label: "Brin et al. (1997). Dynamic itemset counting and implication rules for market basket data.", url: "https://doi.org/10.1145/253262.253325"}
+
+- name: Sunburst
+  slug: sunburst
+  group: keyword-tools
+  icon: sunburst.png
+  shows: Sources and years in rings
+  reads: Source title
+  blurb: Shows sources and years in rings
+  lead: See where a field publishes, and when, in one visualization.
+  what:
+    - Sunburst draws your records as rings. The inner ring splits them by document type, such as article or conference paper, the next ring by source, and the outer ring by year.
+    - It is a quick way to see which sources carry a topic and how that changes over time.
+  needs: The Source title, Document Type and Year columns. A citations column (Cited by), if your export has one, lets you filter by citations.
+  questions:
+    - Which journals publish most on this topic?
+    - Did the main venues change over the years?
+    - Which sources get the most citations?
+  steps:
+    - Upload your export.
+    - Pick the columns for each ring.
+    - Click a slice to zoom into it, and click the centre to zoom out.
+    - Download the visualization.
+  result: A wider slice holds more records. Follow a slice outward to see how a year breaks down into sources.
+  reading:
+    - {label: "Santosa (2023). Prior steps into knowledge mapping: text mining application and comparison.", url: "https://doi.org/10.29173/istl2736"}
+
+- name: Burst Detection
+  slug: burst-detection
+  group: keyword-tools
+  icon: burst.png
+  shows: Terms that rise fast
+  reads: Any text
+  blurb: Spots terms that rise fast
+  lead: Spot the words that suddenly became popular, and when.
+  what:
+    - Burst Detection looks at how often each word appears year by year and marks the periods when it rose much faster than usual. These bursts often show new trends, new methods or a reaction to an event.
+    - It uses Kleinberg's burst detection algorithm.
+  needs: A text column, such as Title, Abstract or Keywords, and a Year column.
+  questions:
+    - Which terms were "hot" in which years?
+    - When did a new method or idea take off?
+    - Which trends have already faded?
+  steps:
+    - Upload your export and pick the text column.
+    - Choose how many top words to analyze.
+    - Read the burst chart, then download it.
+  result: Each row is a word and each bar a burst. A bar's position shows when the burst happened, and its length how long it lasted. A word with no bar was used steadily, without sudden rises.
+  reading:
+    - {label: "Kleinberg (2002). Bursty and hierarchical structure in streams.", url: "https://doi.org/10.1145/775047.775061"}
+
+- name: Scattertext
+  slug: scattertext
+  group: text-tools
+  icon: scattertext.png
+  shows: Words of two groups
+  reads: Any text
+  blurb: Compares two groups of texts
+  lead: Compare the words two groups of texts use, side by side.
+  what:
+    - Scattertext places every word on a scatter plot by how often each of two groups uses it. Words one group uses much more than the other move to the corners, so you see at a glance what sets the groups apart.
+    - The groups can be two sources, two time periods, texts that mention one word or another, or labels you add yourself in a column.
+  needs: A text column, such as Abstract or Title, and a way to split the records into two groups, such as Year or Source title.
+  questions:
+    - How does the language of two journals differ?
+    - What changed in the words a field uses before and after a given year?
+    - Which words are shared by both groups?
+  steps:
+    - Upload your export and pick the text column.
+    - Choose how to split the records into two groups.
+    - Hover over a word to see its counts, or search for one.
+    - Download the visualization as an HTML file.
+  result: Words in the top-left corner belong to one group and words in the bottom-right corner to the other. Words along the diagonal are used by both groups about equally.
+  reading:
+    - {label: "Kessler (2017). Scattertext: a browser-based tool for visualizing how corpora differ.", url: "https://doi.org/10.48550/arXiv.1703.00565"}
+
+- name: Sentiment Analysis
+  slug: sentiment-analysis
+  group: text-tools
+  icon: sentiment.png
+  shows: Tone of each text
+  reads: Any text
+  blurb: Scores the tone of a text
+  lead: Measure whether texts sound positive, negative or neutral.
+  what:
+    - Sentiment Analysis gives each text a score for its tone, from negative to positive, and counts how many texts fall in each group.
+    - It is most useful on opinion-rich text, such as survey answers, reviews or social media posts. Research abstracts are mostly neutral, so differences there are small.
+  needs: Any text column, such as Abstract, Title or open-ended survey answers.
+  questions:
+    - How do respondents feel about a service or a change?
+    - Is the tone of writing on a topic shifting over time?
+  steps:
+    - Upload your file and pick the text column.
+    - Choose a scoring method: TextBlob or VADER (NLTK).
+    - Read the summary visualization and the score of each text.
+    - Download the scored file.
+  result: Each text gets a score below zero (negative), near zero (neutral) or above zero (positive). Read a few texts in each group to check the scores fit your data.
+  reading:
+    - {label: "Hutto & Gilbert (2014). VADER: a parsimonious rule-based model for sentiment analysis of social media text.", url: "https://doi.org/10.1609/icwsm.v8i1.14550"}
+
+- name: Shifterator
+  slug: shifterator
+  group: text-tools
+  icon: shifterator.png
+  shows: Which words shift between sets
+  reads: Any text
+  blurb: Shows which words shift between sets
+  lead: Find exactly which words make two sets of texts different.
+  what:
+    - Shifterator draws a word shift graph. It ranks the words by how much each one adds to the difference between two sets of texts, such as two decades of a journal or two kinds of documents.
+    - Where Scattertext shows the whole picture, Shifterator gives a ranked list of the words that matter most.
+  needs: A text column, such as Abstract or Title, and a way to split the records into two sets, such as Year or Source title.
+  questions:
+    - Which words drive the difference between two periods?
+    - What does one set talk about more than the other?
+  steps:
+    - Upload your export and pick the text column.
+    - Choose how to split the records into two sets.
+    - Choose a measure: word proportions, Shannon entropy, Tsallis entropy, Kullback-Leibler or Jensen-Shannon divergence.
+    - Read the graph, then download it.
+  result: Bars to one side are words used more in the first set, bars to the other side words used more in the second. The longest bars, at the top, matter most.
+  reading:
+    - {label: "Gallagher et al. (2021). Generalized word shift graphs. EPJ Data Science.", url: "https://doi.org/10.1140/epjds/s13688-021-00260-3"}
+
+- name: WordCloud
+  slug: wordcloud
+  group: text-tools
+  icon: wordcloud.png
+  shows: Most frequent words
+  reads: Any text
+  blurb: Draws the most frequent words
+  lead: Get a first look at any text by its most frequent words.
+  what:
+    - WordCloud draws the most frequent words in your text, with bigger words for more frequent ones. Common words such as "the" and "and" are removed first.
+    - It is a good first step before the other analyses, and a clear picture for slides and posters.
+  needs: Any text column, such as Abstract, Title or Keywords.
+  questions:
+    - What does this set of texts talk about most?
+    - Are there words I should remove before running other analyses?
+  steps:
+    - Upload your file and pick the text column.
+    - Remove any extra words you do not want to see.
+    - Download the picture.
+  result: Bigger words appear more often. Position and colour carry no meaning. For exact counts, use the frequency table or Keywords Stem.
+  reading:
+    - {label: "Lamba & Madhusudhan (2021). Text Pre-Processing. Text Mining for Information Professionals.", url: "https://doi.org/10.1007/978-3-030-85085-2_3"}

@@ -1,0 +1,32 @@
+# The top bar. id is matched against a page's `nav:` front matter to underline the current word.
+# A word with columns opens a menu panel on hover; a click on the word goes to its url.
+- id: analyses
+  label: Analyses
+  url: /analyses
+  analyses_menu: true       # columns come from menu.yml and analyses.yml
+- id: examples
+  label: Examples
+  url: /sample-files
+- id: resources
+  label: Resources
+  url: /information/tutorial
+  columns:
+    - label: Learn
+      links:
+        - {label: Tutorial,     url: /information/tutorial,     note: A webinar and two written guides}
+        - {label: Updates,      url: /information/updates,      note: Release notes since 2023}
+    - label: Research
+      links:
+        - {label: Publications, url: /information/publications, note: Papers, posters and reading}
+        - {label: Data privacy, url: /information/data-privacy, note: What happens to your files}
+- id: about
+  label: About
+  url: /about-us/meet-the-team
+  columns:
+    - label: About us
+      links:
+        - {label: Meet the team, url: /about-us/meet-the-team, note: Who builds Coconut Libtool}
+        - {label: Why this name, url: /about-us/why-this-name, note: The coconut tree, part by part}
+- id: contact
+  label: Contact
+  url: /contact-us

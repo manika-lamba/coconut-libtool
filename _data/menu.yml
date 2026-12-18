@@ -1,0 +1,9 @@
+# The columns of the Analyses menu in the top bar, in order (three at most). Each analysis picks one with `group:` in analyses.yml.
+# The names match the open app's own menu (Keyword tools, Text tools), so the website and the app use the same words.
+# A column shows its first `limit` analyses (default 4), then a "more" link to that group on /analyses.
+- id: keyword-tools
+  label: Keyword tools
+  limit: 5
+- id: text-tools
+  label: Text tools
+  limit: 5

@@ -1,0 +1,32 @@
+# Papers, posters and code about Coconut Libtool, newest first; the software entry stays last.
+# label: the first link's text (default "Read it").
+# also: an optional second link, such as the preprint of the same paper.
+# title_todo: true marks an entry whose real title still needs adding (the old site showed it only as an image).
+- year: 2025
+  type: Poster
+  title: "Coconut Libtool 2.0: Enhanced All‐in‐One Data and Text Mining Tool"
+  authors: "Lamba, M., Santosa, F. A., & Le, T."
+  venue: "Proceedings of the Association for Information Science and Technology, 62(1), 1523–1525"
+  url: https://asistdl.onlinelibrary.wiley.com/doi/abs/10.1002/pra2.1455
+- year: 2024
+  type: Short paper
+  title: "Coconut Libtool: Bridging Textual Analysis Gaps for Non‐Programmers"
+  authors: "Santosa, F. A., Lamba, M., George, C., & Downie, J. S."
+  venue: "Proceedings of the Association for Information Science and Technology, 61(1), 639–644"
+  url: https://doi.org/10.1002/pra2.1072
+  also: {label: "Preprint on arXiv", url: "https://doi.org/10.48550/arXiv.2406.05949"}
+- year: 2023–2024
+  type: Poster
+  title: "Coconut Libtool poster"
+  title_todo: true   # the real title: see the IDEALS record
+  venue: "IDEALS, University of Illinois Urbana-Champaign"
+  url: https://hdl.handle.net/2142/122277
+# The software, kept last: it was first released on Zenodo in 2023. url: the latest version; also: the first release.
+- year: 2023–2026
+  type: Code
+  title: "Coconut Libtool"
+  authors: "Lamba, M., Santosa, F. A., Le, T., Wei, Y., & Tang, H."
+  venue: "Zenodo. The 2023 first release is by Santosa, F. A., Lamba, M., & George, C. J."
+  url: https://doi.org/10.5281/zenodo.25371573
+  label: "Version 2.0.1, 2026"
+  also: {label: "First release, 2023", url: "https://doi.org/10.5281/zenodo.8323458"}

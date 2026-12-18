@@ -1,0 +1,44 @@
+# Release notes, newest first. text is Markdown (links allowed). new: true highlights the tag.
+- version: "2.0.1"
+  year: 2026
+  changes:
+    - {tag: Interface, new: true, text: "A redesigned app that matches this website: the same colours, fonts and logo, a top menu split into Keyword tools and Text tools, and the same clear layout on every analysis."}
+    - {tag: Project, text: "Manika Lamba now leads and maintains Coconut Libtool, and the source code has a new home at [github.com/manika-lamba/library-tools](https://github.com/manika-lamba/library-tools). Our thanks go to co-creator Faizhal Arif Santosa, who built and developed the app from 2022 to 2025."}
+    - {tag: Citation, text: "Archived on Zenodo as version 2.0.1, so studies can name it. [How to cite](/start-analyzing#cite-h)."}
+- version: "2.0.0"
+  year: 2025
+  changes:
+    - {tag: New tool, new: true, text: "Sentiment Analysis finds the emotional tone of a text, such as a customer review or a social media comment."}
+    - {tag: New tool, new: true, text: "Shifterator compares two texts through word shifts, word by word."}
+    - {tag: New tool, new: true, text: "WordCloud shows which words appear most often in a collection of texts."}
+    - {tag: Interface, text: "Moving from one menu to another is easier."}
+    - {tag: Data source, text: "Reads [PubMed Central Article Datasets](https://pmc.ncbi.nlm.nih.gov/tools/textmining/) (.tar.gz or .xml)."}
+    - {tag: Data source, text: "Reads [HathiTrust](https://www.hathitrust.org/) JSON files."}
+    - {tag: Data source, text: "Reads [Dimensions](https://app.dimensions.ai/discover/publication) CSV files."}
+    - {tag: Data source, text: "Reads [OpenAlex](https://openalex.org/) CSV files."}
+    - {tag: Data source, text: "Reads XLS and XLSX files."}
+    - {tag: Topic Modeling, text: "A new pyLDA option sets the lambda, and the results download as a file."}
+    - {tag: Topic Modeling, text: "Topic labels can be fine-tuned with a KeyBERT-like model, backed by large language models such as OpenAI's GPT-4o or Google's Flan-T5."}
+    - {tag: Burst Detection, text: "The chart is fixed, and n-grams are supported."}
+    - {tag: Sunburst, text: "Filter by citations or by a word, and focus on one source."}
+- version: "1.1.1"
+  year: 2024
+  changes:
+    - {tag: Burst Detection, text: "Choose term frequency or document frequency."}
+- version: "1.1.0"
+  year: 2024
+  changes:
+    - {tag: New tool, new: true, text: "Burst Detection and Scattertext join the app."}
+    - {tag: Interface, text: "An all-new interface that is easier to move around."}
+- version: "1.0.1"
+  year: 2024
+  changes:
+    - {tag: New tool, new: true, text: "The [File Checker](/file-checker) checks your data before you start an analysis."}
+    - {tag: Keywords Stem, text: "In the list of keywords, those with the same result are marked in yellow."}
+    - {tag: Topic Modeling, text: "Choose the column in the app; there is no need to rename it first."}
+    - {tag: Bidirected Network, text: "Too many nodes? Pick only the ones you want to show."}
+- version: "1.0.0"
+  year: 2023
+  changes:
+    - {tag: Data source, text: "Reads [The Lens](https://www.lens.org/lens/search/scholar/structured) CSV files."}
+    - {tag: Hosting, text: "Moved to Hugging Face Spaces, on CPU basic (2 vCPU and 16 GB RAM)."}

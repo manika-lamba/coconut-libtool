@@ -1,0 +1,5 @@
+# "Other free research apps" on the Data privacy page. Apps must run on the web, with nothing to install, and be free.
+- {name: Catchii, what: "A screener for systematic literature reviews.", url: "https://catchii.org/"}
+- {name: tenzing, what: "Documents who contributed what to a paper, with CRediT.", url: "https://rollercoaster.shinyapps.io/tenzing/"}
+- {name: Tree of Science, what: "A web tool that recommends scientific literature.", url: "https://coreofscience.shinyapps.io/scientometrics/"}
+- {name: Voyant Tools, what: "A web environment for reading and analysing texts.", url: "https://voyant-tools.org/"}

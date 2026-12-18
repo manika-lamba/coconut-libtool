@@ -1,0 +1,2 @@
+{%- assign t = include.t -%}
+<li><a href="{{ '/analyses/' | append: t.slug | relative_url }}"><img src="{{ '/assets/coconut/' | append: t.icon | relative_url }}" alt="" width="56" height="56" loading="lazy" decoding="async"><b>{{ t.name }}</b><span>{{ t.lead }}</span><span class="tag">Reads: {{ t.reads }}</span><em>Read more</em></a></li>

@@ -1,0 +1,15 @@
+{%- comment -%} One citation in every style of _data/cite.yml; cite.js shows the style the visitor picked. include.item: the citation. {%- endcomment -%}
+{%- assign it = include.item -%}
+{%- assign url = 'https://doi.org/' | append: it.doi -%}
+{%- capture full %}<a href="{{ url }}">{{ url }}</a>{% endcapture -%}
+{%- capture bare %}<a href="{{ url }}">{{ it.doi }}</a>{% endcapture -%}
+<div class="cite-item">
+  {%- for s in site.data.cite.styles %}
+  {%- if s.id == 'bibtex' %}
+  <pre class="cite-item__s cite-item__bib" data-style="bibtex"{% unless forloop.first %} hidden{% endunless %}>{{ it.bibtex | escape }}</pre>
+  {%- else %}
+  <p class="cite-item__s" data-style="{{ s.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ it[s.id] | replace: '@DOI_ID@', bare | replace: '@DOI@', full }}</p>
+  {%- endif %}
+  {%- endfor %}
+  <button type="button" class="cite-item__copy" data-cite-copy>Copy</button>
+</div>

@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- comment -%}
+  Every page but the home page. Front matter:
+    eyebrow   small label over the heading (the menu section)
+    heading   the page's h1
+    lead      one or two sentences under it
+    head_links  optional list of {label, url} shown to the right of the heading
+    compact   true for a short head (the app pages)
+{%- endcomment -%}
+<section class="section page-head{% if page.compact %} page-head--compact{% endif %}" aria-labelledby="page-h">
+  <div class="wrap">
+    <div class="grid page-head__grid">
+      <div class="{% if page.head_links %}span-7{% else %}span-8{% endif %} stack-5">
+        {%- if page.eyebrow %}
+        <p class="t-label page-head__label">{{ page.eyebrow }}</p>
+        {%- endif %}
+        <h1 id="page-h">{{ page.heading | default: page.title }}</h1>
+        {%- if page.lead %}
+        <p class="t-lead">{{ page.lead }}</p>
+        {%- endif %}
+      </div>
+      {%- if page.head_links %}
+      <ul class="page-head__links span-4 start-9">
+        {%- for link in page.head_links %}
+        <li><a class="{% if forloop.first and link.button %}btn btn--secondary{% else %}link{% endif %}" href="{{ link.url | relative_url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{{ content }}

@@ -1,0 +1,87 @@
+{%- comment -%}
+  The body of one analysis page, made by _plugins/analysis_pages.rb. The page sets `analysis:`
+  to a name in _data/analyses.yml; all the text comes from there.
+{%- endcomment -%}
+{%- assign tool = site.data.analyses | where: "name", page.analysis | first -%}
+<section class="section" aria-labelledby="what-h">
+  <div class="wrap">
+    <div class="grid tool-intro">
+      <div class="span-6 stack-5 prose">
+        <h2 id="what-h">What it does</h2>
+        {%- for p in tool.what %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </div>
+      <div class="span-5 start-8 stack-5">
+        <img class="tool-icon" src="{{ '/assets/coconut/' | append: tool.icon | relative_url }}" alt="" width="96" height="96" loading="lazy" decoding="async">
+        <div class="tool-needs">
+          <p class="t-label">What it needs</p>
+          <p>{{ tool.needs }}</p>
+          <a class="link" href="{{ '/file-checker' | relative_url }}">Check your file</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-surface" aria-labelledby="use-h">
+  <div class="wrap">
+    <div class="grid privacy">
+      <div class="span-5">
+        <h2 id="use-h">When to use it</h2>
+      </div>
+      <ul class="facts span-6 start-7">
+        {%- for q in tool.questions %}
+        <li><p>{{ q }}</p></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="grid privacy">
+      <div class="span-5 stack-5">
+        <h2 id="steps-h">How to run it</h2>
+        <p class="muted">No example file of your own? <a class="link" href="{{ '/sample-files' | relative_url }}">Download one</a>.</p>
+      </div>
+      <ol class="facts tool-steps span-6 start-7">
+        {%- for s in tool.steps %}
+        <li><p>{{ s }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div class="note-band">
+      <p><b>Reading the result.</b> {{ tool.result }}</p>
+      <a class="btn btn--primary" href="{{ site.start_url | relative_url }}">Open {{ tool.name }}</a>
+    </div>
+  </div>
+</section>
+
+{%- if tool.reading %}
+<section class="section" aria-labelledby="read-h">
+  <div class="wrap">
+    <div class="sub-head"><div><h2 id="read-h">Further reading</h2></div></div>
+    <ol class="refs">
+      {%- for r in tool.reading %}
+      <li><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.label }}</a></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section ground-surface" aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="sub-head">
+      <div><h2 id="more-h">Other analyses</h2></div>
+      <a class="link" href="{{ '/analyses' | relative_url }}">All {{ site.data.analyses | size }} analyses</a>
+    </div>
+    <ul class="apps">
+      {%- for t in site.data.analyses %}{% if t.name != tool.name %}
+      <li><a href="{{ '/analyses/' | append: t.slug | relative_url }}"><b>{{ t.name }}</b><span>{{ t.blurb }}</span><em>Read more</em></a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+# The four rolling figures in the "free for anyone" section. figure: count shows how many analyses _data/analyses.yml lists.
+- figure: count
+  caption: text analyses, from topic models to sentiment
+- figure: "7"
+  caption: file types, from your own spreadsheets to database exports
+- figure: "0"
+  caption: lines of code to write or install
+- figure: "$0"
+  caption: to use, now and later, to support open science

@@ -1,0 +1,42 @@
+---
+layout: page
+title: "Analyses · Coconut Libtool"
+description: "The text analyses in Coconut Libtool: what each one does, what it reads and when to use it."
+permalink: /analyses
+nav: analyses
+eyebrow: Analyses
+heading: Text analyses in one app
+lead: "Pick the analysis that fits your question. Each page explains what it does, what your file needs and how to read the result."
+head_links:
+  - {label: "Open the app", url: /start-analyzing, button: true}
+  - {label: "Check a file", url: /file-checker}
+---
+{%- comment -%} One block per menu group (_data/menu.yml), then any analysis without a group. {%- endcomment -%}
+{%- assign all = site.data.analyses -%}
+<section class="section" aria-labelledby="list-h">
+  <div class="wrap">
+    <h2 id="list-h" class="sr-only">All {{ all | size }} analyses</h2>
+    {%- for g in site.data.menu %}
+    {%- assign items = all | where: "group", g.id %}
+    {%- if items.size > 0 %}
+    <div class="analysis-group" id="{{ g.id }}">
+      <div class="sub-head"><div><h2>{{ g.label }}</h2></div><span class="muted">{{ items.size }} {% if items.size == 1 %}analysis{% else %}analyses{% endif %}</span></div>
+      <ul class="apps tool-list">
+        {%- for t in items %}{% include analysis-card.html t=t %}{% endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    {%- assign ids = site.data.menu | map: "id" %}
+    {%- assign loose = "" | split: "" %}
+    {%- for t in all %}{% unless ids contains t.group %}{% assign loose = loose | push: t %}{% endunless %}{% endfor %}
+    {%- if loose.size > 0 %}
+    <div class="analysis-group" id="more">
+      <div class="sub-head"><div><h2>More analyses</h2></div></div>
+      <ul class="apps tool-list">
+        {%- for t in loose %}{% include analysis-card.html t=t %}{% endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+</section>

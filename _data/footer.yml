@@ -1,0 +1,20 @@
+# Footer link columns. A url starting with / is a page of this site.
+- title: Use it
+  links:
+    - {label: Start an analysis, url: /start-analyzing}
+    - {label: Check a file,      url: /file-checker}
+    - {label: Example files,     url: /sample-files}
+- title: Resources
+  links:
+    - {label: Tutorial,     url: /information/tutorial}
+    - {label: Updates,      url: /information/updates}
+    - {label: Publications, url: /information/publications}
+    - {label: Data privacy, url: /information/data-privacy}
+- title: About
+  links:
+    - {label: Meet the team, url: /about-us/meet-the-team}
+    - {label: Why this name, url: /about-us/why-this-name}
+- title: Contact
+  links:
+    - {label: Contact us,  url: /contact-us}
+    - {label: Source code, url: "https://github.com/manika-lamba/library-tools"}

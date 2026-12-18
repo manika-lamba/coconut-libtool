@@ -1,0 +1,10 @@
+# What Coconut Libtool reads: the table in the home page's sources section. Your own data comes first.
+# The number of databases on the home page is this list's length minus one (the "Your own texts" row).
+- {name: Your own texts,  file: ".csv .xls .xlsx", example: "Survey answers, reviews, posts"}
+- {name: Scopus,          file: .csv,              example: "Titles, abstracts, keywords"}
+- {name: Web of Science,  file: .txt,              example: "Titles, abstracts, keywords"}
+- {name: PubMed Central,  file: ".xml .tar.gz",    example: "Full-text articles"}
+- {name: HathiTrust,      file: .json,             example: "Digitized books"}
+- {name: Lens.org,        file: .csv,              example: "Scholarly works, patents"}
+- {name: Dimensions,      file: .csv,              example: "Publications, MeSH terms"}
+- {name: OpenAlex,        file: .csv,              example: "Works and keywords"}

@@ -1,0 +1,15 @@
+# The team page. To add a photo, put a square image in assets/team/ and set photo: file name.
+# Without a photo the person's initials show in its place.
+- group: Co-creators
+  lead: true
+  people:
+    - {name: Manika Lamba, initials: ML, role: "Project Lead and Co-Creator (2022–present)", org: "Assistant Professor, University of Oklahoma", url: "https://manika-lamba.github.io/", active: true, photo: "manika-lamba.jpg"}
+    - {name: Faizhal Arif Santosa, initials: FS, role: "Developer and Co-Creator (2022–2025)", org: "Master's student, University of Sheffield", url: "https://faizhalas.github.io/", photo: "faizhal-arif-santosa.jpg"}
+
+- group: Past contributors
+  people:
+    - {name: Tam Le, initials: TL, role: "Contributor (2024–2025)", org: "Undergraduate student, University of Oklahoma", photo: ""}
+    - {name: Hewei Tang, initials: HT, role: "Contributor (2024)", org: "Undergraduate student, University of Illinois Urbana-Champaign", photo: ""}
+    - {name: Yujia Wei, initials: YW, role: "Contributor (2024)", org: "Master's student, University of Illinois Urbana-Champaign", photo: ""}
+    - {name: J. Stephen Downie, initials: JD, role: "Contributor (2024)", org: "Professor, University of Illinois Urbana-Champaign", photo: ""}
+    - {name: Crissandra George, initials: CG, role: "Contributor (2023)", org: "Digital Collections Manager Librarian, Case Western Reserve University", photo: ""}

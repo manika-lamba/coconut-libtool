@@ -1,0 +1,44 @@
+# The two versions of the app, shown side by side on /start-analyzing.
+# url: where the button goes. Leave it empty ("") to show "Coming soon" instead of a button.
+# The sign-in version: confirmed with the team in December 2026. Data retention is not decided yet, so the site only says files are saved between visits.
+versions:
+  - id: open
+    name: Open app
+    badge: No account
+    status: Legacy · v2.0.1
+    pitch: Try the analyses, teach a class or run a smaller analysis, right in your browser.
+    url: https://coconut-libtool.streamlit.app
+    button: Use the open app
+    best_for:
+      - Trying Coconut Libtool for the first time
+      - Workshops, classes and quick demos
+      - Smaller files, such as a few thousand texts
+    gets:
+      - Every analysis, with no account and nothing to install
+      - Open source on GitHub and archived on Zenodo, so a study can name the exact version
+      - Uploads are erased after 60 minutes, so download your results in time
+
+  - id: signin
+    name: Sign-in app
+    badge: New
+    status: Under active development
+    pitch: More power, storage and new features for large or ongoing projects.
+    url: ""                                   # add the sign-in app's address when it is live
+    button: Sign in
+    best_for:
+      - Large files and full-text sets that run slowly in the open app
+      - Projects you come back to over days or weeks
+      - Research teams and long-running studies
+    gets:
+      - More computing power, for bigger files and faster results
+      - Storage for your files and results between visits
+      - New features first, on a new architecture built to grow
+
+# The rows of the comparison table. open / signin: the two cells.
+compare:
+  - {row: Account,             open: "None needed",                 signin: "Free account"}
+  - {row: Analyses,            open: "All current analyses",        signin: "All analyses, plus new features first"}
+  - {row: File size,           open: "Smaller files",               signin: "Larger files"}
+  - {row: Computing power,     open: "Shared, free hosting",        signin: "More power for heavy jobs"}
+  - {row: Your data,           open: "Erased after 60 minutes",     signin: "Saved between visits"}
+  - {row: Source and citation, open: "GitHub and Zenodo (v2.0.1)",  signin: "—"}

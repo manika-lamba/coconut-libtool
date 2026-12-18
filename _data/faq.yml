@@ -1,0 +1,19 @@
+- q: Does Coconut Libtool cost anything?
+  a: No. It is non-commercial and stays free to support open science.
+- q: Which version of the app should I use?
+  a: "Start with the open app: no account, right in your browser, best for trying the analyses and smaller files. Use the sign-in app when you need more computing power, storage or the newest features."
+- q: Will the open app go away?
+  a: "No. The open app stays online next to the sign-in app, and every version is archived on Zenodo so studies can cite it."
+- q: Does Coconut Libtool need installing or code?
+  a: "No. Both versions run in your browser: pick an analysis, upload a file, click."
+- q: Can I use my own data, not a database export?
+  a: "Yes. Any texts work, such as survey answers, interviews, reviews or posts. Put them in a column named Abstract (or Keyword for the keyword tools) and save the file as .csv, .xls or .xlsx."
+- q: Where is the Coconut Libtool source code?
+  a: On GitHub, under the MIT licence. It is written in Python and runs on Streamlit.
+- q: Who made Coconut Libtool?
+  a: The Coconut Libtool Team.
+  links:
+    - {label: How to cite, url: /start-analyzing#cite-h}
+    - {label: Read the paper, url: "https://doi.org/10.1002/pra2.1072"}
+- q: Can I try it without my own data?
+  a: Yes. Download one of the example files and upload it to any tool.

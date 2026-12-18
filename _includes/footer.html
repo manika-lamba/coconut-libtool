@@ -1,0 +1,24 @@
+<footer class="footer closing footer--dark ground-inverse footer--short" id="contact" aria-label="Site footer">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="{{ '/#top' | relative_url }}"><img class="logo-icon" src="{{ '/favicon.svg' | relative_url }}" alt="" width="28" height="28">Coconut Libtool</a>
+          <p class="footer__lede">{{ site.description }}</p>
+        </div>
+        {%- for col in site.data.footer %}
+        <div class="span-2 footer__col"><h3>{{ col.title }}</h3><ul>
+          {%- for link in col.links %}<li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>{% endfor -%}
+        </ul></div>
+        {%- endfor %}
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {{ site.time | date: "%Y" }} Coconut Libtool Team. Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="{{ page.bar_url | default: site.start_url | relative_url }}">{{ page.bar_label | default: "Start an analysis" }}</a>
+</nav>
