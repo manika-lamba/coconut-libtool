@@ -8,7 +8,7 @@ lang: en
 # Custom domain:          url: "https://www.coconut-libtool.com"   baseurl: ""
 # GitHub project page:    url: "https://manika-lamba.github.io"            baseurl: "/coconut-libtool"
 # A canonical link is written only when url is set.
-url: ""
+url: "https://coconut-libtool.com"
 baseurl: ""
 
 # The Streamlit app on Streamlit Community Cloud, and the page that embeds it.

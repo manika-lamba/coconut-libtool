@@ -23,21 +23,22 @@
   slug: topic-modeling
   group: text-tools
   icon: topicmodeling.png
-  shows: Themes in abstracts
-  reads: Abstract
+  shows: Themes in your texts
+  reads: Any text
   open: true
-  blurb: Groups abstracts by theme
-  lead: Find the themes a body of research writes about, without reading every abstract.
+  blurb: Groups texts by theme
+  lead: Find the themes in a large set of texts, without reading every one.
   what:
-    - Topic Modeling reads your abstracts and groups words that tend to appear together into topics. Each topic is a list of words, such as "library, digital, collection, access", that you name yourself once you see it.
-    - It suits a set of a few hundred to a few thousand records, where reading everything by hand would take weeks.
-  needs: The Abstract column. Titles or any other text column work too, but abstracts give the clearest topics.
+    - Topic Modeling reads your texts, such as survey answers, interviews, reviews, chat logs or abstracts, and groups words that tend to appear together into topics. Each topic is a list of words, such as "library, digital, collection, access", that you name yourself once you see it.
+    - It suits a set of a few hundred to a few thousand texts, where reading everything by hand would take weeks.
+  needs: One column of text, one text per row, in English. Longer texts, such as answers of a few sentences or abstracts, give the clearest topics; for short texts such as titles, use Biterm.
   questions:
+    - What do people talk about most in our survey answers or user feedback?
     - What are the main themes in this journal, field or conference?
-    - Which themes take up most of the literature, and which are small?
-    - How do two themes relate: do they overlap or stand apart?
+    - Which themes take up most of the texts, and which are small?
+    - "How do two themes relate: do they overlap or stand apart?"
   steps:
-    - Upload your export and pick the Abstract column.
+    - Upload your file and pick the column that holds your text.
     - Choose a method. LDA (pyLDA in the app) works well for most sets, Biterm for short texts such as titles, and BERTopic for meaning-based topics.
     - Set how many topics you want. Start with 5 to 10 and adjust until the topics read clearly.
     - Read the topic map and the top words, then download the results.
@@ -55,7 +56,7 @@
   shows: Root form of each keyword
   reads: Keywords
   blurb: Finds the root of each word
-  lead: Merge keywords that mean the same thing, so "library", "libraries" and "librarian's" count as one.
+  lead: Reduce each keyword to its base form, through lemmatization or stemming, so different forms of the same word count as one keyword.
   what:
     - Authors write the same idea in many forms. Keywords Stem cuts each keyword down to its root, so plural and singular forms, or different endings, are counted together.
     - The result is a cleaner keyword column. Use it in the other Coconut analyses, or in VOSviewer and Bibliometrix, to get maps that are not split by spelling.
@@ -103,24 +104,25 @@
   slug: sunburst
   group: keyword-tools
   icon: sunburst.png
-  shows: Sources and years in rings
-  reads: Source title
-  blurb: Shows sources and years in rings
-  lead: See where a field publishes, and when, in one visualization.
+  shows: Any variables as nested rings
+  reads: Any columns
+  blurb: Shows how your records break down, ring by ring
+  lead: See how your records break down by up to four variables at once, as rings inside rings.
   what:
-    - Sunburst draws your records as rings. The inner ring splits them by document type, such as article or conference paper, the next ring by source, and the outer ring by year.
-    - It is a quick way to see which sources carry a topic and how that changes over time.
-  needs: The Source title, Document Type and Year columns. A citations column (Cited by), if your export has one, lets you filter by citations.
+    - Sunburst draws your records as rings. You choose a column for each ring, and each ring splits the slices of the ring inside it by that column's values.
+    - "Any variable works: document type, source and year for a database export, or region, library type and answer for a survey."
+    - Slice size shows how many records fall in each group, or the total of a number column. Colour can show the total of another number column, such as citations.
+  needs: Up to four columns to split your records by, from your own spreadsheet or a database export. For database exports, Document Type, Source title and Year are picked for you, coloured by citations.
   questions:
-    - Which journals publish most on this topic?
-    - Did the main venues change over the years?
-    - Which sources get the most citations?
+    - Which journals publish most on this topic, and in which years?
+    - How do survey answers break down by region and library type?
+    - Which groups get the most citations, or the most of any number you track?
   steps:
-    - Upload your export.
-    - Pick the columns for each ring.
-    - Click a slice to zoom into it, and click the centre to zoom out.
-    - Download the visualization.
-  result: A wider slice holds more records. Follow a slice outward to see how a year breaks down into sources.
+    - Upload your file.
+    - Pick the columns for the rings, from the centre outward.
+    - Choose what sets the slice size and the colour, and filter by year or by words if you need to.
+    - Click a slice to zoom into it, and click the centre to zoom out. Download the visualization.
+  result: A wider slice holds more records, or a larger total. Follow a slice outward to see how one group breaks down into the next ring's groups.
   reading:
     - {label: "Santosa (2023). Prior steps into knowledge mapping: text mining application and comparison.", url: "https://doi.org/10.29173/istl2736"}
 
@@ -190,7 +192,7 @@
     - Is the tone of writing on a topic shifting over time?
   steps:
     - Upload your file and pick the text column.
-    - Choose a scoring method: TextBlob or VADER (NLTK).
+    - "Choose a scoring method: TextBlob or VADER (NLTK)."
     - Read the summary visualization and the score of each text.
     - Download the scored file.
   result: Each text gets a score below zero (negative), near zero (neutral) or above zero (positive). Read a few texts in each group to check the scores fit your data.
@@ -215,7 +217,7 @@
   steps:
     - Upload your export and pick the text column.
     - Choose how to split the records into two sets.
-    - Choose a measure: word proportions, Shannon entropy, Tsallis entropy, Kullback-Leibler or Jensen-Shannon divergence.
+    - "Choose a measure: word proportions, Shannon entropy, Tsallis entropy, Kullback-Leibler or Jensen-Shannon divergence."
     - Read the graph, then download it.
   result: Bars to one side are words used more in the first set, bars to the other side words used more in the second. The longest bars, at the top, matter most.
   reading:
