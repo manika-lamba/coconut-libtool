@@ -16,6 +16,7 @@ start_url: "/start-analyzing"   # the page that holds the app
 app_url: "https://coconut-libtool.streamlit.app"
 
 exclude:
+  - brag-output   # the launch video and its working files
   - README.md
   - Gemfile
   - Gemfile.lock

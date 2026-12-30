@@ -132,81 +132,29 @@ extra_css:
         </div>
       </div>
     </div>
-    {%- comment -%} A picture of the open app's Topic Modeling page, drawn in HTML to match the real app (its menu, its settings and its result tabs). {%- endcomment -%}
-    <div class="ui app app--real fill cc" role="img" aria-label="The Coconut Libtool app on its Topic Modeling page: a file of survey answers uploaded, BERTopic chosen with six topics, and the result as a topic map with the top terms of topic 1" data-ui-pause-host>
-      <div class="app__chrome" aria-hidden="true">
-        <span class="ui-dots"><i></i><i></i><i></i></span>
-        <span class="app__url">coconut-libtool.streamlit.app<i>/</i>Topic_Modeling</span>
-      </div>
-      <div class="app__nav" aria-hidden="true">
-        <img class="app__logo" src="{{ '/favicon.svg' | relative_url }}" alt="" width="22" height="22">
-        <span>Home</span><span>File Checker</span><span>Keyword tools <i class="app__chev"></i></span><span class="is-on">Text tools <i class="app__chev"></i></span>
-      </div>
-      <div class="app__pane app__pane--list">
-        <div class="cfg">
-          {%- assign tm = site.data.analyses | where: "slug", "topic-modeling" | first %}
-          <div class="cfg__head">
-            <img src="{{ '/assets/coconut/' | append: tm.icon | relative_url }}" alt="" width="44" height="44">
-            <div>
-              <p class="cfg__eyebrow">Text tool</p>
-              <h4>{{ tm.name }}</h4>
-              <p class="cfg__lead">{{ tm.blurb }}</p>
-              <div class="cfg__chips"><span>Reads: {{ tm.reads }}</span><span class="plain">Uploads are erased after 60 minutes</span></div>
-            </div>
-          </div>
-          <div class="cfg__step"><b>1</b><span>Upload your file</span></div>
-          <div class="cfg__file"><span class="cfg__doc"></span><span>survey_answers.xlsx<small>1,204 rows · Abstract column found</small></span><span class="cfg__ok">Ready</span></div>
-          <div class="cfg__step"><b>2</b><span>Choose the settings</span></div>
-          <div class="cfg__grid">
-            <label><span>Method</span><b>BERTopic</b></label>
-            <label><span>Choose column</span><b>Abstract</b></label>
-            <label><span>Number of topics</span><b>6</b></label>
-            <label><span>N-grams</span><b>1</b></label>
-          </div>
-          <span class="cfg__btn">Submit</span>
-        </div>
-      </div>
-      <div class="app__pane app__pane--open">
-        <div class="tm">
-          <div class="tm__bar"><b>Result</b><small>BERTopic · 6 topics · 1,204 texts</small><span class="ui-spacer"></span><span class="tm__chip is-on">Download results</span></div>
-          <div class="tm__sub"><span class="is-on">Visualize Topics</span><span>Visualize Terms</span><span>Visualize Documents</span><span>Reference</span></div>
-          <div class="tm__body">
-            <div class="tm__map">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M50 0V100M0 50H100" stroke="#c9d3d8" stroke-width=".4" vector-effect="non-scaling-stroke"/>
-                <ellipse cx="68" cy="64" rx="19" ry="17" fill="#e2716f" opacity=".85"/>
-                <ellipse cx="30" cy="28" rx="11" ry="10" fill="#86afd3" opacity=".55"/>
-                <ellipse cx="62" cy="24" rx="8" ry="7" fill="#86afd3" opacity=".55"/>
-                <ellipse cx="26" cy="64" rx="9" ry="8" fill="#86afd3" opacity=".55"/>
-                <ellipse cx="42" cy="80" rx="6" ry="5.5" fill="#86afd3" opacity=".55"/>
-                <ellipse cx="84" cy="34" rx="5" ry="4.5" fill="#86afd3" opacity=".55"/>
-              </svg>
-              <span class="t" style="left: 68%; top: 64%">1</span>
-              <span class="t" style="left: 30%; top: 28%">2</span>
-              <span class="t" style="left: 62%; top: 24%">3</span>
-              <span class="t" style="left: 26%; top: 64%">4</span>
-              <span class="t" style="left: 42%; top: 80%">5</span>
-              <span class="t" style="left: 84%; top: 34%">6</span>
-              <span class="ax" style="left: 10px; top: 10px">Intertopic distance map</span>
-            </div>
-            <div class="tm__terms">
-              <h4>Topic 1 · digital collections</h4>
-              <div class="row"><span>library</span><i style="width: 100%; --t: 88%"></i></div>
-              <div class="row"><span>digital</span><i style="width: 84%; --t: 76%"></i></div>
-              <div class="row"><span>collection</span><i style="width: 70%; --t: 62%"></i></div>
-              <div class="row"><span>archive</span><i style="width: 66%; --t: 52%"></i></div>
-              <div class="row"><span>metadata</span><i style="width: 58%; --t: 48%"></i></div>
-              <div class="row"><span>preservation</span><i style="width: 50%; --t: 44%"></i></div>
-              <div class="row"><span>access</span><i style="width: 62%; --t: 36%"></i></div>
-              <div class="row"><span>repository</span><i style="width: 36%; --t: 28%"></i></div>
-              <div class="row"><span>heritage</span><i style="width: 30%; --t: 24%"></i></div>
-              <div class="tm__key"><span><i style="background: #86afd3"></i>All abstracts</span><span><i style="background: #e2716f"></i>In this topic</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+    {%- comment -%} The launch video. To change it, replace the id (the part after youtu.be/) and the cover image. YouTube loads only after a click; without JavaScript the link opens YouTube. {%- endcomment -%}
+    {%- assign video_id = "S9rkJajpYt4" %}
+    <div class="ytv__box" data-video="{{ video_id }}">
+      <a class="ytv__play" href="https://youtu.be/{{ video_id }}" target="_blank" rel="noopener" aria-label="Play the video: Coconut Libtool, analyze your texts without coding">
+        <img src="{{ '/assets/video/coconut-libtool-video.jpg' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <span class="ytv__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+      </a>
     </div>
   </div>
+  <script>
+    document.querySelector('.ytv__play').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open YouTube in a new tab
+      e.preventDefault();
+      var box = this.parentNode, f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.video + '?autoplay=1&rel=0';
+      f.title = 'Coconut Libtool video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(f);
+      f.focus();
+    });
+  </script>
 </section>
 
 <section class="section g2" id="features" aria-labelledby="features-h">

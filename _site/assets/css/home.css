@@ -213,3 +213,15 @@ main > section#faq { height: auto; min-height: 100vh; min-height: 100svh; }
 main > section#faq > .wrap { height: auto; }
 /* links under an FAQ answer (a q in _data/faq.yml can list links:) */
 .faq__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-1); }
+
+/* the launch video: a cover image that becomes the YouTube player on click */
+.ytv__box { position: relative; margin-top: var(--s-7); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-md); background: var(--p-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 18px 40px -24px rgb(31 48 56 / .45); }
+.ytv__box iframe, .ytv__play, .ytv__play img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.ytv__play img { object-fit: cover; }
+.ytv__btn { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--p-accent); box-shadow: 0 0 0 6px rgb(255 255 255 / .85), 0 12px 30px rgb(31 48 56 / .35); transition: transform var(--dur) var(--ease); }
+.ytv__btn svg { width: 40px; height: 40px; fill: #fff; }
+.ytv__play:hover .ytv__btn { transform: scale(1.06); }
+.ytv__play:focus-visible { outline: 3px solid var(--p-accent); outline-offset: -6px; }
+@media (max-width: 639px) { .ytv__btn { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .ytv__btn svg { width: 28px; height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .ytv__btn { transition: none; } }
+main > section#tools { height: auto; min-height: 0; }
