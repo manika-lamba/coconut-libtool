@@ -1,4 +1,10 @@
 # Release notes, newest first. text is Markdown (links allowed). new: true highlights the tag.
+- version: "2.1.1"
+  year: 2027
+  changes:
+    - {tag: Privacy, new: true, text: "Improved how the app handles uploads and results."}
+    - {tag: Sunburst, text: "Pick any columns for the rings, the slice size and the colour."}
+    - {tag: Citation, text: "Archived on Zenodo as [version 2.1.1](https://doi.org/10.5281/zenodo.25887097), so studies can name it. [How to cite](/start-analyzing#cite-h)."}
 - version: "2.0.1"
   year: 2026
   changes:

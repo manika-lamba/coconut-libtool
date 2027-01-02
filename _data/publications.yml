@@ -22,11 +22,11 @@
   venue: "IDEALS, University of Illinois Urbana-Champaign"
   url: https://hdl.handle.net/2142/122277
 # The software, kept last: it was first released on Zenodo in 2023. url: the latest version; also: the first release.
-- year: 2023–2026
+- year: 2023–2027
   type: Code
   title: "Coconut Libtool"
   authors: "Lamba, M., Santosa, F. A., Le, T., Wei, Y., & Tang, H."
   venue: "Zenodo. The 2023 first release is by Santosa, F. A., Lamba, M., & George, C. J."
   url: https://doi.org/10.5281/zenodo.25371573
-  label: "Version 2.0.1, 2026"
+  label: "Version 2.1.1, 2027"
   also: {label: "First release, 2023", url: "https://doi.org/10.5281/zenodo.8323458"}

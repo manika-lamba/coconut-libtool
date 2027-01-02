@@ -5,7 +5,7 @@ versions:
   - id: open
     name: Open app
     badge: No account
-    status: Legacy · v2.0.1
+    status: Legacy · v2.1.1
     pitch: Try the analyses, teach a class or run a smaller analysis, right in your browser.
     url: https://coconut-libtool.streamlit.app
     button: Use the open app
@@ -41,4 +41,4 @@ compare:
   - {row: File size,           open: "Smaller files",               signin: "Larger files"}
   - {row: Computing power,     open: "Shared, free hosting",        signin: "More power for heavy jobs"}
   - {row: Your data,           open: "Erased after 60 minutes",     signin: "Saved between visits"}
-  - {row: Source and citation, open: "GitHub and Zenodo (v2.0.1)",  signin: "—"}
+  - {row: Source and citation, open: "GitHub and Zenodo (v2.1.1)",  signin: "—"}
